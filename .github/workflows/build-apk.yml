@@ -16,7 +16,7 @@ jobs:
            distribution: temurin
            java-version: '17'
             
-       - name: Extract project
+       - name: check project files
          run: |
            mkdir project
            unzip -q Form_Bardasht_Mehdizadeh_APK_Build.zip -d project
