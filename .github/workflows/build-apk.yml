@@ -20,13 +20,7 @@ jobs:
          run: |
            mkdir project
            unzip -q Form_Bardasht_Mehdizadeh_APK_Build.zip -d project
-            
-       - name: Build APK
-         run: |
-           cd project
-           chmod +× ./gradlew
-           ./gradle :app:assembleDebug
-             
+        
        - name: Upload APK
          uses: actions/upload-artifact@v4
          with:
