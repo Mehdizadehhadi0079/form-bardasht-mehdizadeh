@@ -15,7 +15,12 @@ jobs:
          with:
            distribution: temurin
            java-version: '17'
-            
+
+       - name: Build Apk
+         run: |
+           cd "$(die amen "$GRADLEW")"
+           ./gradlew :app:assembleDeug
+           
        - name: check project files
          run: |
            mkdir project
