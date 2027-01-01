@@ -1,55 +1,58 @@
-
 name: Build Form Bardasht APK
 
 
 on: 
   workflow_dispatch: 
-  push:
-    branches: 
+  push: 
+    branches:
       - main
       
-    
+permissions:
+  contents: read 
+  
+  
 jobs:
-  build:
+  build: 
     runs-on: ubuntu-latest
-    
     
     steps:
       - name: Checkout repository 
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4 
+      
+      - name: Setup Java 
+        uses: actions/setup-java@v4 
+        with: 
+          distribution: temurin 
+          java-version: '17'
+          
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+          
+      - name: Setup Android SDK 
+        uses: android-actions/setup-android@v3 
+        
+      - name: Accept Android licenses
+        run: yes | sdkmanager --licenses || true 
         
       - name: Extract project ZIP
         run: | 
-          mkdir -p project 
+          mkdir -p project
           unzip -o Form_Bardasht_Mehdizadeh_APK_Build.zip -d project 
-
-      - name: Check project files 
+          
+      - name: Check project
         run: |
-          echo "Project files:" 
-          find project -maxdepth 4 -type f | head -80 
+          test -f project/settings.gradle.kts 
+          test -f project/app/build.gradle.kts
+          echo "Project files found successfully" 
           
-      - name: Setup Java 
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-          
-      - name: Build APK 
-        run: |
-          WRAPPER=$(find project -type f -name gradlew -print -quit) 
-          
-          if [ -z "$WRAPPER" ]; then 
-            echo "ERROR: gradlew not found"
-            find project -maxdepth 4 -type f 
-            exit 1 
-          fi
-          
-          chmod +x "$WRAPPER" 
-          cd "$(dirname "$WRAPPER")"
-          ./gradlew :app:assembleDebug 
+      - name: Build APK
+        run: gradle -p project assembleDebug
+        
       - name: Upload APK
         uses: actions/upload-artifact@v4
-        with:
-          name: Form-Bardasht-Mehdizadeh-APK
-          path: project/**/app/build/outputs/apk/debug/*.apk 
+        with: 
+          name: Form-Bardasht-Mehdizadeh-APK 
+          path: project/app/build/outputs/apk/debug/app-debug.apk 
           if-no-files-found: error 
