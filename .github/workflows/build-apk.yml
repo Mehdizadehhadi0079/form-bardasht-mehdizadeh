@@ -1,4 +1,4 @@
-name: Build form Bardasht Apk
+name: Build form Bardasht APK
 on:
   workflow_dispatch:
   push:
@@ -16,7 +16,7 @@ jobs:
            distribution: temurin
            java-version: '17'
 
-       - name: Build Apk
+       - name: Build APK
          run: |
            cd "$(die amen "$GRADLEW")"
            ./gradlew :app:assembleDeug
